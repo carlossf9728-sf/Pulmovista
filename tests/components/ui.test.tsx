@@ -30,8 +30,9 @@ describe("KindTag / DataConfidenceBadge", () => {
   });
   it("KindTag distingue 'guideline_definition' (referencia de la guía) de 'guideline' (recomendación graduada) con una etiqueta propia", () => {
     render(<KindTag kind="guideline_definition" />);
-    expect(screen.getByText(/referencia de guía/i)).toBeInTheDocument();
-    expect(screen.queryByText("guía clínica")).not.toBeInTheDocument();
+    expect(screen.getByText("Definición de referencia (no es una recomendación)")).toBeInTheDocument();
+    expect(screen.queryByText("Recomendación clínica")).not.toBeInTheDocument();
+    expect(screen.queryByText(/guía/i)).not.toBeInTheDocument();
   });
   it("DataConfidenceBadge muestra siempre la señal simple 'Revisar' (nunca la taxonomía técnica ni un porcentaje), con el motivo como title", () => {
     render(<DataConfidenceBadge reason="motivo de ejemplo" />);

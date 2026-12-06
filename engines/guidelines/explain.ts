@@ -94,7 +94,7 @@ export function criteriaSummaryText(match: GuidelineMatch, applicability: Recomm
   ];
   if (parts.length) return parts.join(" · ");
   return applicability === "general"
-    ? "No se exige ningún criterio clínico adicional: esta recomendación aplica a toda la población diana de la guía."
+    ? "No se exige ningún criterio clínico adicional: esta recomendación aplica a toda la población diana."
     : "Sin criterios verificables asociados a esta recomendación.";
 }
 
@@ -117,38 +117,38 @@ function joinCriterionLines(criterionIds: string[], fallback: string): string {
  */
 export function interpretationSentence(match: GuidelineMatch, applicability: RecommendationApplicability): string {
   if (applicability === "general") {
-    const exclusion = joinCriterionLines(match.conflictingCriteria, "una exclusión de la guía");
+    const exclusion = joinCriterionLines(match.conflictingCriteria, "una exclusión");
     switch (match.status) {
       case "applies":
         return "Esta recomendación aplica de forma general a los pacientes con este diagnóstico; no depende de ningún criterio clínico adicional.";
       case "does_not_apply":
-        return `Esta recomendación aplica de forma general a los pacientes con este diagnóstico, pero no es aplicable a este paciente porque se cumple la exclusión de la guía: ${exclusion}.`;
+        return `Esta recomendación aplica de forma general a los pacientes con este diagnóstico, pero no es aplicable a este paciente porque se cumple la exclusión: ${exclusion}.`;
       case "possibly_applies":
-        return `Esta recomendación aplica de forma general a los pacientes con este diagnóstico; con los datos disponibles no se puede confirmar con certeza si se cumple la exclusión de la guía: ${exclusion}.`;
+        return `Esta recomendación aplica de forma general a los pacientes con este diagnóstico; con los datos disponibles no se puede confirmar con certeza si se cumple la exclusión: ${exclusion}.`;
       case "insufficient_data":
-        return `Esta recomendación aplica de forma general a los pacientes con este diagnóstico; no hay información suficiente para confirmar si se cumple la exclusión de la guía: ${exclusion}.`;
+        return `Esta recomendación aplica de forma general a los pacientes con este diagnóstico; no hay información suficiente para confirmar si se cumple la exclusión: ${exclusion}.`;
     }
   }
   switch (match.status) {
     case "applies": {
-      const criteria = joinCriterionLines(match.matchedCriteria, "el criterio clínico de la guía");
-      return `Cumple el criterio de la guía para esta recomendación: ${criteria}.`;
+      const criteria = joinCriterionLines(match.matchedCriteria, "el criterio clínico");
+      return `Cumple el criterio clínico de esta recomendación: ${criteria}.`;
     }
     case "possibly_applies": {
-      const criteria = joinCriterionLines(match.matchedCriteria, "el criterio clínico de la guía");
-      return `Cumple de forma orientativa el criterio de la guía (${criteria}), pero la evidencia disponible no permite confirmarlo con certeza.`;
+      const criteria = joinCriterionLines(match.matchedCriteria, "el criterio clínico");
+      return `Cumple de forma orientativa el criterio clínico (${criteria}), pero la evidencia disponible no permite confirmarlo con certeza.`;
     }
     case "insufficient_data": {
-      const criteria = joinCriterionLines(match.missingCriteria, "un criterio clínico de la guía");
-      return `No hay información suficiente en los datos estructurados del paciente para confirmar el criterio de la guía: ${criteria}.`;
+      const criteria = joinCriterionLines(match.missingCriteria, "un criterio clínico");
+      return `No hay información suficiente en los datos estructurados del paciente para confirmar el criterio clínico: ${criteria}.`;
     }
     case "does_not_apply": {
       if (match.conflictingCriteria.length) {
-        const exclusion = joinCriterionLines(match.conflictingCriteria, "una exclusión de la guía");
-        return `No aplica: se cumple la exclusión de la guía: ${exclusion}.`;
+        const exclusion = joinCriterionLines(match.conflictingCriteria, "una exclusión");
+        return `No aplica: se cumple la exclusión: ${exclusion}.`;
       }
-      const criteria = joinCriterionLines(match.unmatchedCriteria, "el criterio clínico de la guía");
-      return `No cumple el criterio de la guía para esta recomendación: ${criteria}.`;
+      const criteria = joinCriterionLines(match.unmatchedCriteria, "el criterio clínico");
+      return `No cumple el criterio clínico de esta recomendación: ${criteria}.`;
     }
   }
 }
@@ -175,7 +175,7 @@ export function buildGuidelineMatchExplanation(patient: Patient, match: Guidelin
   const recommendation = findRecommendationById(match.recommendationId);
   const document = KNOWLEDGE_BASE_DOCUMENTS.find((d) => d.guidelineId === match.guidelineCitation.guidelineId);
   const applicability = recommendation?.applicability ?? "conditional";
-  const narrativeBlockNote = "No especificada por la guía para esta actuación: forma parte de un bloque narrativo evaluado en conjunto.";
+  const narrativeBlockNote = "No especificada para esta actuación: forma parte de un bloque narrativo evaluado en conjunto.";
 
   return {
     kindLabel: "guideline",
@@ -190,7 +190,7 @@ export function buildGuidelineMatchExplanation(patient: Patient, match: Guidelin
     },
     sections: [
       { label: "Dato del paciente", emphasis: true, text: patientDatumLines(patient, match, applicability).join(" · ") },
-      { label: "Criterio clínico de la guía", text: criteriaSummaryText(match, applicability) },
+      { label: "Criterio clínico", text: criteriaSummaryText(match, applicability) },
       { label: "Interpretación de PulmoVista", text: interpretationSentence(match, applicability) },
       { label: "Recomendación", text: recommendation?.recommendationText ?? "Texto no disponible." },
       { label: "Fuerza de la recomendación", text: recommendation?.strength ? STRENGTH_LABEL[recommendation.strength] : narrativeBlockNote },

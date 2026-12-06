@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { BookOpen, CircleAlert, ChevronRight, RotateCcw, Trash2 } from "lucide-react";
+import { CircleAlert, RotateCcw, Trash2 } from "lucide-react";
 import { usePatients } from "@/app/providers";
 import { COLORS } from "@/utils/theme";
 import { Card, Eyebrow } from "@/components/ui";
 
-const FUTURE_INTEGRATIONS = ["Motor de extracción (LLM/NLP)", "Base de datos (PostgreSQL / Supabase)", "Autenticación", "RAG sobre guías clínicas"];
+const FUTURE_INTEGRATIONS = ["Motor de extracción (LLM/NLP)", "Base de datos (PostgreSQL / Supabase)", "Autenticación", "RAG sobre recomendaciones clínicas"];
 
 type PendingAction = "restore" | "clear" | null;
 
@@ -101,20 +100,6 @@ export function SettingsView() {
         </div>
       </Card>
       <SessionDataCard />
-      <Link href="/guias" style={{ display: "block", maxWidth: 620, marginTop: 14, textDecoration: "none", color: "inherit" }}>
-        <Card style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <BookOpen size={18} color={COLORS.tealDeep} style={{ flexShrink: 0 }} />
-            <div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>Base de conocimiento</div>
-              <div style={{ fontSize: 12.5, color: COLORS.slate, marginTop: 2 }}>
-                Guías clínicas estructuradas (ERS 2025, SEPAR 2018) que PulmoVista usa para revisar los datos del paciente.
-              </div>
-            </div>
-          </div>
-          <ChevronRight size={16} color={COLORS.slateLight} style={{ flexShrink: 0 }} />
-        </Card>
-      </Link>
       <Card style={{ maxWidth: 620, marginTop: 14 }}>
         <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 8 }}>Puntos de integración futuros</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>

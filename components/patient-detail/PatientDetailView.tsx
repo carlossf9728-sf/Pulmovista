@@ -40,7 +40,7 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "radiologia", label: "Radiología" },
   { key: "consultas", label: "Consultas" },
   { key: "alertas", label: "Argos" },
-  { key: "guias", label: "Revisión según guías" },
+  { key: "guias", label: "Recomendaciones" },
 ];
 
 function isTabKey(v: string | null): v is TabKey {
@@ -154,7 +154,7 @@ export function PatientDetailView({ patient }: { patient: Patient }) {
         estado ajustado durante el renderizado) sobrevive a cambiar de
         pestaña — p. ej. añadir información clínica nueva desde
         "Consultas" y volver — en vez de reiniciarse cada vez que se
-        vuelve a "Revisión según guías".
+        vuelve a "Recomendaciones".
       */}
       <div style={{ display: tab === "guias" ? "block" : "none" }}>
         <GuidelinesReviewTab patient={patient} onWhy={setWhy} />

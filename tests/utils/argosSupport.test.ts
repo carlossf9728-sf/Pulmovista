@@ -23,8 +23,8 @@ describe("argosSupportLevel", () => {
   });
 
   it("ARGOS_SUPPORT_LABEL trae exactamente los 3 textos pedidos, sin term técnico GuidelineMatch/Cumple", () => {
-    expect(ARGOS_SUPPORT_LABEL.respaldado).toBe("Respaldado por guía");
+    expect(ARGOS_SUPPORT_LABEL.respaldado).toBe("Respaldado por recomendación");
     expect(ARGOS_SUPPORT_LABEL.posible).toBe("Posible aplicabilidad");
-    expect(ARGOS_SUPPORT_LABEL.sin_soporte).toBe("Sin interpretación basada en guía disponible");
+    expect(ARGOS_SUPPORT_LABEL.sin_soporte).toBe("Sin recomendación clínica aplicable");
   });
 });

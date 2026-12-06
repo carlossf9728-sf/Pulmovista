@@ -29,7 +29,7 @@ import type { ClinicalExplanation } from "@/types/evidence";
 import type { ObjectiveSentinelSignal, SentinelGuidelineInterpretation, SentinelStatusLabel } from "@/types/sentinel";
 
 /** Etiqueta corta para la tarjeta compacta de Argos cuando no hay ninguna GuidelineRecommendation relacionada — ver utils/argosSupport.ts para el resto de estados de soporte. */
-export const NO_SUPPORT_MESSAGE = "Sin interpretación basada en guía disponible";
+export const NO_SUPPORT_MESSAGE = "Sin recomendación clínica aplicable";
 
 /** Traducción a lenguaje clínico de GuidelineMatchStatus — la UI nunca muestra el término técnico "GuidelineMatch". */
 const STATUS_LABEL: Record<GuidelineMatchStatus, SentinelStatusLabel> = {
@@ -70,13 +70,9 @@ function buildExplanation(signal: ObjectiveSentinelSignal, match: GuidelineMatch
     },
     sections: [
       { label: "Dato del paciente", emphasis: true, text: signal.datum },
-      { label: "Criterio de la guía", text: criteriaSummaryText(match, recommendation.applicability) },
+      { label: "Criterio clínico", text: criteriaSummaryText(match, recommendation.applicability) },
       { label: "Evaluación", text: `${statusLabel} para este criterio.` },
       { label: "Recomendación", text: recommendation?.recommendationText ?? "Texto no disponible." },
-      { label: "Guía", text: document ? `${document.source.society} · ${document.source.year}` : match.guidelineCitation.guidelineId },
-      { label: "Sección", text: match.guidelineCitation.section ?? "No documentada por la guía." },
-      { label: "Página", text: match.guidelineCitation.page != null ? `p. ${match.guidelineCitation.page}` : "No documentada por la guía." },
-      { label: "Fragmento fuente", text: match.guidelineCitation.sourceText },
     ],
     evidence: match.patientEvidence,
   };

@@ -121,7 +121,7 @@ export const SEPAR_2018_CRITERIA: GuidelineCriterion[] = [
     section: "Tratamiento de la infección bronquial crónica",
     page: 89,
     sourceText: "En todos los pacientes que presenten una infección bronquial crónica por P. aeruginosa",
-    description: "Infección bronquial crónica por Pseudomonas aeruginosa (el documento no define un criterio cuantitativo de \"crónica\" — no se infiere).",
+    description: "Infección bronquial crónica por Pseudomonas aeruginosa (sin criterio cuantitativo de \"crónica\" — no se infiere).",
     topic: "pseudomonas aeruginosa",
     keywords: ["infección crónica", "Pseudomonas aeruginosa"],
   },
@@ -184,7 +184,7 @@ export const SEPAR_2018_CRITERIA: GuidelineCriterion[] = [
     page: 93,
     sourceText: "pacientes adultos con BQ clínicamente estables con tos productiva",
     description:
-      "Pacientes adultos con bronquiectasias clínicamente estables con tos productiva. (La propia guía señala mayor beneficio en pacientes hipersecretores o con agudizaciones frecuentes, sin plantearlo como un requisito adicional obligatorio — ver separ-rec-drenaje-secreciones.)",
+      "Pacientes adultos con bronquiectasias clínicamente estables con tos productiva. (Mayor beneficio en pacientes hipersecretores o con agudizaciones frecuentes, sin plantearlo como un requisito adicional obligatorio.)",
     topic: "aclaramiento mucociliar",
     keywords: ["drenaje de secreciones", "adultos", "tos productiva", "estabilidad clínica"],
   },
@@ -337,7 +337,7 @@ export const SEPAR_2018_RECOMMENDATIONS: GuidelineRecommendation[] = [
     sourceText: "se recomienda la utilización de antibióticos inhalados frente a las administraciones sistémicas (Recomendación fuerte. Calidad de la evidencia moderada).",
     topic: "antibióticos inhalados",
     recommendationText:
-      "En el tratamiento antibiótico prolongado de la infección bronquial crónica (ver separ-rec-antibiotico-prolongado-pa y separ-rec-antibiotico-prolongado-otros-mpp), se recomienda la utilización de antibióticos inhalados frente a las administraciones sistémicas, por la elevada efectividad y seguridad (altas concentraciones del antibiótico en el lugar de la infección con mínimos efectos secundarios sistémicos y menor tasa de resistencias). El documento no restringe explícitamente esta preferencia a un solo microorganismo ni la extiende a otros contextos (p. ej. agudizaciones); no se ha añadido ese matiz por no estar respaldado por el texto fuente de este fragmento.",
+      "En el tratamiento antibiótico prolongado de la infección bronquial crónica, se recomienda la utilización de antibióticos inhalados frente a las administraciones sistémicas, por la elevada efectividad y seguridad (altas concentraciones del antibiótico en el lugar de la infección con mínimos efectos secundarios sistémicos y menor tasa de resistencias).",
     criteria: [],
     exclusions: [],
     prerequisites: [],

@@ -49,7 +49,7 @@ function buildEtiologicalScreeningExplanation(): ClinicalExplanation | null {
       {
         label: "Por qué revisar esto",
         emphasis: true,
-        text: "La guía identifica varias causas de bronquiectasias con tratamiento específico dirigido a la etiología — completar este cribado permite descartarlas o tratarlas si corresponde. Esto no es una recomendación de pedir una prueba concreta, solo una referencia de qué causas contempla la guía.",
+        text: "Existen varias causas de bronquiectasias con tratamiento específico dirigido a la etiología — completar este cribado permite descartarlas o tratarlas si corresponde. Esto no es una recomendación de pedir una prueba concreta, solo una referencia de qué causas se contemplan.",
       },
     ],
     evidence: [],

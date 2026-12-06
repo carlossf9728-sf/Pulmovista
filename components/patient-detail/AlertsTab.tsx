@@ -5,7 +5,7 @@ import { CircleAlert, GitCommit, ListChecks } from "lucide-react";
 import { COLORS } from "@/utils/theme";
 import { formatDate } from "@/utils/date";
 import { cap } from "@/utils/text";
-import { EVIDENCE_QUALITY_LABEL, guidelineShortLabel, STRENGTH_LABEL } from "@/utils/guidelineLabels";
+import { EVIDENCE_QUALITY_LABEL, STRENGTH_LABEL } from "@/utils/guidelineLabels";
 import { ARGOS_SUPPORT_LABEL, argosSupportLevel } from "@/utils/argosSupport";
 import { computeSentinelFindings } from "@/engines/sentinel";
 import { computeTurningPoints } from "@/engines/turningPoints";
@@ -144,12 +144,6 @@ function RecommendationsModal({ finding, onClose, onWhy }: { finding: SentinelFi
             <div key={gi.recommendationId} style={{ borderTop: `1px solid ${COLORS.line}`, paddingTop: 14 }}>
               <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                 <KindTag kind="guideline" />
-                <span
-                  className="pv-mono"
-                  style={{ fontSize: 10.5, fontWeight: 700, color: COLORS.tealDeep, background: COLORS.tealTint, padding: "3px 9px", borderRadius: 20 }}
-                >
-                  {guidelineShortLabel(gi.society, gi.year)}
-                </span>
                 <span style={{ fontSize: 10.5, fontWeight: 700, color: tone.color, background: tone.tint, padding: "3px 9px", borderRadius: 20 }}>
                   {gi.statusLabel}
                 </span>
@@ -192,7 +186,6 @@ function SentinelFindingCard({
   onViewRecommendations: () => void;
 }) {
   const level = argosSupportLevel(finding.guidelineInterpretations);
-  const guidelineLabels = Array.from(new Set(finding.guidelineInterpretations.map((gi) => guidelineShortLabel(gi.society, gi.year))));
   const action = argosActionLabel(finding);
 
   return (
@@ -219,12 +212,7 @@ function SentinelFindingCard({
             </div>
           </div>
         ) : (
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <SupportPill level={level} />
-            <span className="pv-mono" style={{ fontSize: 11, color: COLORS.slateLight }}>
-              {guidelineLabels.join(" · ")}
-            </span>
-          </div>
+          <SupportPill level={level} />
         )}
       </div>
 

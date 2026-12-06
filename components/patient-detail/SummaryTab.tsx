@@ -281,8 +281,8 @@ export function SummaryTab({ patient, onWhy }: { patient: Patient; onWhy: (expla
           <EmptyNote
             text={
               hasGuidelineCoverage
-                ? "Sin prioridades clínicas identificadas con los datos y guías actuales."
-                : "PulmoVista todavía no tiene una guía clínica cargada para este diagnóstico. No es un fallo del sistema: es una limitación de cobertura actual, que iremos ampliando."
+                ? "Sin prioridades clínicas identificadas con los datos y recomendaciones actuales."
+                : "PulmoVista todavía no tiene recomendaciones clínicas cargadas para este diagnóstico. No es un fallo del sistema: es una limitación de cobertura actual, que iremos ampliando."
             }
           />
         )}
@@ -295,14 +295,13 @@ export function SummaryTab({ patient, onWhy }: { patient: Patient; onWhy: (expla
                     {p.title} — <span style={{ color: COLORS.green }}>{p.statusLabel}</span>
                   </div>
                   {p.motivo && <div style={{ fontSize: 12.5, color: COLORS.slate, marginTop: 3 }}>Motivo: {p.motivo}</div>}
-                  {p.sources.length > 1 && <div style={{ fontSize: 11.5, color: COLORS.slateLight, marginTop: 3 }}>Fuentes: {p.sources.join(" · ")}</div>}
                 </div>
                 <WhyButton onClick={() => onWhy(p.explanations)} />
               </div>
             ))}
           </div>
         )}
-        <div style={{ fontSize: 11.5, color: COLORS.slateLight, marginTop: 12 }}>Ver todas las recomendaciones en “Revisión según guías”.</div>
+        <div style={{ fontSize: 11.5, color: COLORS.slateLight, marginTop: 12 }}>Ver todas en la pestaña “Recomendaciones”.</div>
       </SectionCard>
 
       <SectionCard title="Qué información falta" color={COLORS.slate}>

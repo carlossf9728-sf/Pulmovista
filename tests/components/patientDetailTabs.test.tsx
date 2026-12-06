@@ -76,7 +76,7 @@ describe("SummaryTab", () => {
       expect(within(card).getByText(/4 exacerbaciones en el último año, incluida 1 grave con ingreso hospitalario\./)).toBeInTheDocument();
       // El texto verbatim de la guía queda fuera de la vista principal — solo en el modal "¿Por qué?".
       expect(within(card).queryByText(/patients with bronchiectasis should be taught airway clearance techniques/i)).not.toBeInTheDocument();
-      expect(within(card).queryByText("Texto original de la guía")).not.toBeInTheDocument();
+      expect(within(card).queryByText("Recomendación")).not.toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
@@ -103,7 +103,7 @@ describe("SummaryTab", () => {
     // p1: primaryDiagnosis "Bronquiectasias no fibrosis quística" — se muestra el texto tal cual, nunca la categoría interna "Bronquiectasias" a secas.
     expect(screen.getByText("Bronquiectasias no fibrosis quística")).toBeInTheDocument();
     // Con cobertura de guía real, "Qué revisar hoy" nunca cae en el mensaje de "sin guía cargada".
-    expect(screen.queryByText(/todavía no tiene una guía clínica cargada/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/todavía no tiene recomendaciones clínicas cargadas/)).not.toBeInTheDocument();
   });
 
   it("'Qué ha cambiado' muestra el cambio numérico directo (sin badges genéricos de dirección) y ninguna etiqueta clínica sin un Turning Point real (FVC de p2, que no tiene restrictive-decline)", () => {
@@ -161,7 +161,7 @@ describe("SummaryTab", () => {
   it("'Qué revisar hoy' distingue 'sin guía cargada' de 'sin prioridades' — un diagnóstico no soportado (Asma) nunca dispara ni una recomendación GENERAL, a diferencia de Bronquiectasias", () => {
     render(<SummaryTab patient={basePatient({ primaryDiagnosis: "Asma", secondaryDiagnoses: "" })} onWhy={() => {}} />);
     expect(
-      screen.getByText("PulmoVista todavía no tiene una guía clínica cargada para este diagnóstico. No es un fallo del sistema: es una limitación de cobertura actual, que iremos ampliando."),
+      screen.getByText("PulmoVista todavía no tiene recomendaciones clínicas cargadas para este diagnóstico. No es un fallo del sistema: es una limitación de cobertura actual, que iremos ampliando."),
     ).toBeInTheDocument();
     expect(screen.getByText("No se han identificado puntos de inflexión relevantes.")).toBeInTheDocument();
   });
@@ -169,7 +169,7 @@ describe("SummaryTab", () => {
   it("'Qué revisar hoy' muestra el estado 'sin prioridades' (no el de cobertura) para un diagnóstico SÍ soportado, incluso sin eventos", () => {
     // Bronquiectasias está soportado por matchPatientToGuidelines: dispara al menos la recomendación GENERAL de aclaramiento de vía aérea.
     render(<SummaryTab patient={basePatient()} onWhy={() => {}} />);
-    expect(screen.queryByText(/todavía no tiene una guía clínica cargada/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/todavía no tiene recomendaciones clínicas cargadas/)).not.toBeInTheDocument();
   });
 });
 
@@ -648,7 +648,9 @@ describe("AlertsTab", () => {
     // Capa 2: interpretación corta de Argos — frase propia, no el dato ni el estado de guía.
     expect(screen.getByText("Aumento longitudinal de exacerbaciones. Requiere revisión.")).toBeInTheDocument();
     // Capa 3: soporte de guía como estado de 3 valores — nunca "Cumple"/"No cumple" visible en la tarjeta compacta.
-    expect(screen.getByText("Respaldado por guía")).toBeInTheDocument();
+    expect(screen.getByText("Respaldado por recomendación")).toBeInTheDocument();
+    // Sin referencias directas a guías concretas en la tarjeta.
+    expect(document.body.textContent).not.toMatch(/ERS|SEPAR/);
     expect(screen.queryByText("Cumple")).not.toBeInTheDocument();
     expect(document.body.textContent).not.toContain("GuidelineMatch");
   });
@@ -656,7 +658,7 @@ describe("AlertsTab", () => {
   it("una tarjeta sin recomendaciones relacionadas muestra el estado 'sin soporte' con su aclaración, y no ofrece 'Ver recomendaciones'", () => {
     render(<AlertsTab patient={p1} onWhy={vi.fn()} />);
     const fev1Card = screen.getByText("Tendencia descendente de FEV1").closest('[class*="pv-card-hover"]') as HTMLElement;
-    expect(within(fev1Card).getByText("Sin interpretación basada en guía disponible")).toBeInTheDocument();
+    expect(within(fev1Card).getByText("Sin recomendación clínica aplicable")).toBeInTheDocument();
     expect(within(fev1Card).getByText("Argos muestra el cambio objetivo, pero no asigna significado clínico.")).toBeInTheDocument();
     expect(within(fev1Card).queryByRole("button", { name: /ver recomendaciones/i })).not.toBeInTheDocument();
     expect(within(fev1Card).getByRole("button", { name: /¿por qué\?/i })).toBeInTheDocument();
@@ -677,7 +679,7 @@ describe("AlertsTab", () => {
     const onWhy = vi.fn();
     render(<AlertsTab patient={p1} onWhy={onWhy} />);
     // No visible por defecto en la tarjeta compacta.
-    expect(screen.queryByText("Texto original de la guía")).not.toBeInTheDocument();
+    expect(screen.queryByText("Recomendación")).not.toBeInTheDocument();
     expect(screen.queryByText("Fuerte")).not.toBeInTheDocument();
 
     const exacCard = screen.getByText("Aumento de la tasa de exacerbaciones").closest('[class*="pv-card-hover"]') as HTMLElement;
@@ -685,8 +687,10 @@ describe("AlertsTab", () => {
 
     // El modal sí muestra el detalle completo — mismo dato ya calculado, no una copia nueva.
     expect(screen.getByText("Cumple")).toBeInTheDocument();
-    expect(screen.getAllByText("Texto original de la guía").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Recomendación").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Fuerte").length).toBeGreaterThan(0);
+    // La recomendación se muestra, pero nunca atribuida a una guía concreta.
+    expect(document.body.textContent).not.toMatch(/ERS 2025|SEPAR 2018|Texto original de la guía/);
 
     const [firstModalWhyButton] = screen.getAllByRole("button", { name: /¿por qué\?/i }).slice(-1);
     await userEvent.click(firstModalWhyButton);
@@ -695,13 +699,9 @@ describe("AlertsTab", () => {
     expect(explanation.source.kind).toBe("guideline");
     expect(explanation.sections.map((s: { label: string }) => s.label)).toEqual([
       "Dato del paciente",
-      "Criterio de la guía",
+      "Criterio clínico",
       "Evaluación",
       "Recomendación",
-      "Guía",
-      "Sección",
-      "Página",
-      "Fragmento fuente",
     ]);
   });
 
@@ -739,9 +739,11 @@ describe("AlertsTab", () => {
 });
 
 describe("GuidelinesReviewTab", () => {
-  it("ofrece un enlace 'Ver base de conocimiento' hacia /guias, el acceso secundario tras sacar Guías del sidebar", () => {
-    render(<GuidelinesReviewTab patient={p1} onWhy={vi.fn()} />);
-    expect(screen.getByRole("link", { name: /Ver base de conocimiento/i })).toHaveAttribute("href", "/guias");
+  it("no hace referencia directa a ninguna guía: sin nombres/años, sin enlace a base de conocimiento, sin 'Texto original de la guía'", () => {
+    const { container } = render(<GuidelinesReviewTab patient={p1} onWhy={vi.fn()} />);
+    expect(container.textContent).not.toMatch(/\bERS\b|SEPAR/);
+    expect(container.textContent).not.toMatch(/guía/i);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("agrupa las recomendaciones en 3 bloques por bucket y permite abrir '¿Por qué?' con trazabilidad completa en el modal", async () => {
@@ -752,9 +754,9 @@ describe("GuidelinesReviewTab", () => {
     expect(screen.getByText("Pendientes de información")).toBeInTheDocument();
     expect(screen.getByText("No indicadas / desaconsejadas")).toBeInTheDocument();
     // ers-rec-pico1 (sin criterios acotados) siempre aplica a un paciente con bronquiectasias, y en una única tarjeta.
-    // El texto verbatim de la guía (aquí en inglés, ERS 2025) se muestra siempre como cita secundaria, nunca como titular.
+    // El texto de la recomendación se mantiene (secundario, etiquetado solo como "Recomendación"), nunca como titular.
     expect(screen.getByText(/patients with bronchiectasis should be taught airway clearance techniques/i)).toBeInTheDocument();
-    expect(screen.getAllByText("Texto original de la guía").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Recomendación").length).toBeGreaterThan(0);
 
     // La tarjeta ya no muestra el detalle fino directamente: solo recomendación + motivo resumido + guía + estado + botón.
     expect(screen.queryByText("Dato del paciente")).not.toBeInTheDocument();
@@ -770,15 +772,15 @@ describe("GuidelinesReviewTab", () => {
     // El detalle fino (incluida fuerza/calidad de evidencia, antes en la tarjeta) vive ahora en el modal.
     expect(explanation.sections.map((s: { label: string }) => s.label)).toEqual([
       "Dato del paciente",
-      "Criterio clínico de la guía",
+      "Criterio clínico",
       "Interpretación de PulmoVista",
       "Recomendación",
       "Fuerza de la recomendación",
       "Calidad de la evidencia",
     ]);
+    // La cita se conserva internamente (trazabilidad), aunque WhyModal ya no la muestre.
     expect(explanation.citation).toBeDefined();
     expect(explanation.citation.sourceText.length).toBeGreaterThan(0);
-    expect(explanation.citation.year).toBeGreaterThan(2000);
     // "GuidelineMatch" nunca aparece como término visible.
     expect(JSON.stringify(explanation)).not.toContain("GuidelineMatch");
   });
@@ -798,10 +800,10 @@ describe("GuidelinesReviewTab", () => {
     expect(screen.getByText(notIndicatedText)).toBeInTheDocument();
   });
 
-  it("muestra un estado informativo (no un error) cuando ningún problema clínico activo tiene guía compatible", () => {
+  it("muestra un estado informativo (no un error) cuando ningún problema clínico activo tiene recomendaciones disponibles", () => {
     render(<GuidelinesReviewTab patient={p2} onWhy={vi.fn()} />);
     expect(screen.queryByText("Aplicables")).not.toBeInTheDocument();
-    expect(screen.getByText("No hay una guía compatible disponible para este problema clínico")).toBeInTheDocument();
+    expect(screen.getByText("Todavía no hay recomendaciones disponibles para este problema clínico")).toBeInTheDocument();
     // El diagnóstico real del paciente (EPOC) aparece explícitamente, no un mensaje genérico de error.
     expect(screen.getByText(/EPOC/)).toBeInTheDocument();
     expect(screen.getByText(/no es un error/i)).toBeInTheDocument();
@@ -810,7 +812,7 @@ describe("GuidelinesReviewTab", () => {
   it("aplica recomendaciones cuando bronquiectasias consta como diagnóstico SECUNDARIO, no solo como principal", () => {
     const patientWithSecondaryBx: Patient = { ...p2, secondaryDiagnoses: "Bronquiectasias por tracción" };
     render(<GuidelinesReviewTab patient={patientWithSecondaryBx} onWhy={vi.fn()} />);
-    expect(screen.queryByText("No hay una guía compatible disponible para este problema clínico")).not.toBeInTheDocument();
+    expect(screen.queryByText("Todavía no hay recomendaciones disponibles para este problema clínico")).not.toBeInTheDocument();
     expect(screen.getByText("Aplicables")).toBeInTheDocument();
   });
 

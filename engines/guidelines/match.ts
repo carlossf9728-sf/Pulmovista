@@ -132,7 +132,7 @@ const evalHighRiskExacerbation: CriterionEvaluator = (patient, asOfDate) => {
         ...evidence,
         {
           label:
-            'La guía también considera de alto riesgo "1 exacerbación + síntomas diarios graves"; el modelo de datos no registra gravedad de síntomas diarios, así que esa rama no se puede confirmar ni descartar.',
+            'También se considera de alto riesgo "1 exacerbación + síntomas diarios graves"; el modelo de datos no registra gravedad de síntomas diarios, así que esa rama no se puede confirmar ni descartar.',
           date: null,
         },
       ],
@@ -186,7 +186,7 @@ const evalChronicPseudomonas: CriterionEvaluator = (patient, asOfDate) => {
     evidence: [
       ...evidence,
       {
-        label: `${paIsolations.length} aislamientos de P. aeruginosa en el historial; la guía no cuantifica el umbral de "crónica" (ver nota de fidelidad), así que esta evaluación es orientativa, no una confirmación exacta.`,
+        label: `${paIsolations.length} aislamientos de P. aeruginosa en el historial; no hay un umbral cuantificado de "crónica", así que esta evaluación es orientativa, no una confirmación exacta.`,
         date: null,
       },
     ],
@@ -285,7 +285,7 @@ const evalNewPseudomonasIsolation: CriterionEvaluator = (patient, asOfDate) => {
       evidence: [
         { label: `Cultivo previo sin Pseudomonas aeruginosa (${priorCulture.organism}).`, date: priorCulture.date },
         { label: "Nuevo cultivo positivo para Pseudomonas aeruginosa tras un cultivo negativo para el organismo.", date: latestPA.m.date },
-        { label: 'La guía no cuantifica qué periodo sin detectarse cuenta como "prolongado"; se marca como posible, no confirmado.', date: null },
+        { label: 'No hay un periodo cuantificado sin detectarse que cuente como "prolongado"; se marca como posible, no confirmado.', date: null },
       ],
     };
   }
@@ -373,7 +373,7 @@ const evalSeparMacrolidosPoblacion: CriterionEvaluator = (patient, asOfDate) => 
     uncertain: false,
     evidence: [
       ...evidence,
-      { label: "El criterio SEPAR también exige estabilidad clínica y tratamiento de base correcto ya instaurado; el modelo de datos no tiene campos estructurados para ninguno de los dos.", date: null },
+      { label: "El criterio también exige estabilidad clínica y tratamiento de base correcto ya instaurado; el modelo de datos no tiene campos estructurados para ninguno de los dos.", date: null },
     ],
   };
 };

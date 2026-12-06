@@ -39,7 +39,7 @@ export function buildArgosExplanation(signal: ObjectiveSentinelSignal, interpret
       { label: "Cómo lo interpreta Argos", text: interpretation },
       {
         label: "Sobre esta interpretación",
-        text: "Procede de una regla longitudinal interna de PulmoVista, no de una recomendación de guía clínica, y no equivale a una conclusión clínica definitiva.",
+        text: "Procede de una regla longitudinal interna de PulmoVista, no de una recomendación clínica, y no equivale a una conclusión clínica definitiva.",
       },
     ],
     evidence: signal.evidence,
