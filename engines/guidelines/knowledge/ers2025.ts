@@ -146,7 +146,7 @@ export const ERS_2025_CRITERIA: GuidelineCriterion[] = [
     section: "PICO Question 3: Inhaled antibiotics — Recommendation",
     page: 14,
     sourceText: "chronic infection with P. aeruginosa despite standard care",
-    description: "Infección crónica por Pseudomonas aeruginosa pese al tratamiento estándar (el documento no da un criterio numérico de \"crónica\" — no se infiere).",
+    description: "Infección crónica por Pseudomonas aeruginosa pese al tratamiento estándar (sin criterio numérico de \"crónica\" — no se infiere).",
     topic: "pseudomonas aeruginosa",
     keywords: ["Pseudomonas aeruginosa", "infección crónica"],
   },
@@ -157,7 +157,7 @@ export const ERS_2025_CRITERIA: GuidelineCriterion[] = [
     page: 19,
     sourceText:
       "A new isolation of P. aeruginosa may refer to the first time a patient has P. aeruginosa isolated or a further isolation following a prolonged period during which P. aeruginosa was not detected.",
-    description: "Nuevo aislamiento de P. aeruginosa: primera vez que se aísla, o un nuevo aislamiento tras un periodo prolongado sin detectarse (la guía no cuantifica \"prolongado\").",
+    description: "Nuevo aislamiento de P. aeruginosa: primera vez que se aísla, o un nuevo aislamiento tras un periodo prolongado sin detectarse (sin cuantificar \"prolongado\").",
     topic: "pseudomonas aeruginosa",
     keywords: ["Pseudomonas aeruginosa", "nuevo aislamiento", "erradicación"],
   },

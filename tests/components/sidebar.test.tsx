@@ -1,9 +1,7 @@
 /**
  * Sidebar — navegación principal centrada en el flujo clínico. "Guías"
- * ya no es una entrada principal (sigue accesible en /guias y desde
- * accesos secundarios — ver settingsView.test.tsx y
- * patientDetailTabs.test.tsx#GuidelinesReviewTab), nunca eliminada del
- * todo, solo sacada del menú.
+ * ya no es una entrada (la UI no hace referencia directa a las guías
+ * clínicas; las recomendaciones viven en la pestaña "Recomendaciones").
  */
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";

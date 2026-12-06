@@ -1,7 +1,6 @@
 /**
- * SettingsView — acceso secundario a la biblioteca de guías tras
- * sacarla del sidebar principal (ver components/layout/Sidebar.tsx), y
- * "Datos de la sesión" (restaurar demo / vaciar lista) para preparar demos.
+ * SettingsView — "Datos de la sesión" (restaurar demo / vaciar lista)
+ * para preparar demos, sin referencias directas a las guías clínicas.
  */
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
@@ -29,15 +28,11 @@ function renderSettings() {
 }
 
 describe("SettingsView", () => {
-  it("ofrece un acceso claro a 'Base de conocimiento' que enlaza a /guias", () => {
-    renderSettings();
-    const link = screen.getByRole("link", { name: /Base de conocimiento/i });
-    expect(link).toHaveAttribute("href", "/guias");
-  });
-
-  it("el acceso menciona las guías reales cargadas (ERS 2025, SEPAR 2018), no lenguaje de prototipo", () => {
-    renderSettings();
-    expect(screen.getByText(/ERS 2025, SEPAR 2018/)).toBeInTheDocument();
+  it("no hace referencia directa a las guías clínicas (ni nombres, ni enlace a una base de conocimiento)", () => {
+    const { container } = renderSettings();
+    expect(container.textContent).not.toMatch(/\bERS\b|SEPAR/);
+    expect(container.textContent).not.toMatch(/guía|Base de conocimiento/i);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("vaciar la lista pide confirmación en línea; cancelar no cambia nada", async () => {

@@ -21,19 +21,7 @@ function ExplanationBlock({ data }: { data: ClinicalExplanation }) {
           <p style={{ fontSize: 14, margin: "5px 0 0", lineHeight: 1.5, fontWeight: s.emphasis ?? i === 0 ? 600 : 400 }}>{s.text}</p>
         </div>
       ))}
-      {data.citation && (
-        <div style={{ marginBottom: 14, background: COLORS.paper, border: `1px solid ${COLORS.line}`, borderRadius: 10, padding: "12px 14px" }}>
-          <Eyebrow color={COLORS.tealDeep}>Fuente</Eyebrow>
-          <div style={{ fontSize: 12.5, color: COLORS.slate, margin: "5px 0 8px" }}>
-            {data.citation.society} · {data.citation.year}
-            {data.citation.section ? ` · ${data.citation.section}` : ""}
-            {data.citation.page != null ? ` · p. ${data.citation.page}` : ""}
-          </div>
-          <p className="pv-mono" style={{ fontSize: 12.5, fontStyle: "italic", color: COLORS.ink, margin: 0, lineHeight: 1.55 }}>
-            “{data.citation.sourceText}”
-          </p>
-        </div>
-      )}
+      {/* `data.citation` (sociedad, año, sección, fragmento) se conserva en el objeto para trazabilidad interna, pero no se muestra: la UI no cita guías por su nombre. */}
     </>
   );
 }
@@ -64,7 +52,7 @@ export function WhyModal({ data, onClose }: { data: ClinicalExplanation | Clinic
         <div key={i} style={i < items.length - 1 ? { marginBottom: 20, paddingBottom: 20, borderBottom: `1px solid ${COLORS.line}` } : undefined}>
           {items.length > 1 && (
             <div style={{ fontSize: 11, fontWeight: 700, color: COLORS.slateLight, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 10 }}>
-              {item.citation ? `${item.citation.society} ${item.citation.year}` : `Fuente ${i + 1}`}
+              {`Recomendación ${i + 1}`}
             </div>
           )}
           <ExplanationBlock data={item} />
@@ -75,8 +63,7 @@ export function WhyModal({ data, onClose }: { data: ClinicalExplanation | Clinic
         se conserva en el objeto para trazabilidad interna — y para un
         futuro "Ver datos utilizados" si hace falta — pero no se muestra
         aquí, porque ya está resumida en la sección "Dato del paciente" de
-        arriba (o cubierta por el bloque "Fuente" cuando no hay evidencia
-        adicional que resumir).
+        arriba.
       */}
       <div style={{ marginTop: 16, fontSize: 12, color: COLORS.slateLight, display: "flex", alignItems: "center", gap: 6 }}>
         <Eye size={13} /> Esto permite auditar siempre el razonamiento detrás de cada conclusión.

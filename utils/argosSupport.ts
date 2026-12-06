@@ -13,9 +13,9 @@ import type { SentinelGuidelineInterpretation } from "@/types/sentinel";
 export type ArgosSupportLevel = "respaldado" | "posible" | "sin_soporte";
 
 export const ARGOS_SUPPORT_LABEL: Record<ArgosSupportLevel, string> = {
-  respaldado: "Respaldado por guía",
+  respaldado: "Respaldado por recomendación",
   posible: "Posible aplicabilidad",
-  sin_soporte: "Sin interpretación basada en guía disponible",
+  sin_soporte: "Sin recomendación clínica aplicable",
 };
 
 /** "Respaldado" si alguna recomendación relacionada cumple ahora mismo; "posible" si hay recomendaciones relacionadas pero ninguna cumple con certeza; "sin_soporte" si no hay ninguna recomendación relacionada dentro del alcance actual de las guías cargadas. */

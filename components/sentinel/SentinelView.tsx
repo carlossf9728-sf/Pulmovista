@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { COLORS } from "@/utils/theme";
-import { guidelineShortLabel } from "@/utils/guidelineLabels";
 import { usePatients } from "@/app/providers";
 import { computeSentinelFindings } from "@/engines/sentinel";
 import { ArgosMark, Card } from "@/components/ui";
@@ -34,9 +33,9 @@ export function SentinelView() {
       </div>
       <h1 style={{ fontSize: 22, fontWeight: 800, margin: "2px 0 4px" }}>Alertas clínicas</h1>
       <p style={{ color: COLORS.slate, fontSize: 13.5, marginBottom: 22, maxWidth: 640 }}>
-        Capa de vigilancia longitudinal. Detecta cambios objetivos en los datos del paciente y, cuando las guías
-        cargadas (ERS 2025 / SEPAR 2018) respaldan una interpretación clínica para ese cambio, la muestra con su cita
-        exacta. Si no hay soporte suficiente en las guías, se muestra solo el cambio objetivo.
+        Capa de vigilancia longitudinal. Detecta cambios objetivos en los datos del paciente y, cuando una recomendación
+        clínica respalda una interpretación para ese cambio, la muestra junto al dato. Si no hay una recomendación
+        aplicable, se muestra solo el cambio objetivo.
       </p>
       {!all.length && <div style={{ color: COLORS.slateLight, fontSize: 13.5 }}>No se han detectado alertas activas.</div>}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -52,19 +51,20 @@ export function SentinelView() {
                 </div>
                 <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
                   {finding.guidelineInterpretations.length ? (
-                    finding.guidelineInterpretations.map((gi) => {
-                      const tone = STATUS_LABEL_TONE[gi.statusLabel];
+                    // Un pill por estado distinto (sin nombre de guía): dos recomendaciones con el mismo estado no se repiten.
+                    Array.from(new Set(finding.guidelineInterpretations.map((gi) => gi.statusLabel))).map((statusLabel) => {
+                      const tone = STATUS_LABEL_TONE[statusLabel];
                       return (
                         <span
-                          key={gi.recommendationId}
+                          key={statusLabel}
                           style={{ fontSize: 10.5, fontWeight: 700, color: tone.color, background: tone.tint, padding: "3px 9px", borderRadius: 20, whiteSpace: "nowrap" }}
                         >
-                          {guidelineShortLabel(gi.society, gi.year)} · {gi.statusLabel}
+                          {statusLabel}
                         </span>
                       );
                     })
                   ) : (
-                    <span style={{ fontSize: 10.5, fontWeight: 600, color: COLORS.slateLight, fontStyle: "italic" }}>Sin soporte en las guías cargadas</span>
+                    <span style={{ fontSize: 10.5, fontWeight: 600, color: COLORS.slateLight, fontStyle: "italic" }}>Sin recomendación clínica aplicable</span>
                   )}
                 </div>
               </div>

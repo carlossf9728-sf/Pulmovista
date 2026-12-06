@@ -1,14 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { ChevronRight, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { COLORS } from "@/utils/theme";
 import { todayISO } from "@/utils/date";
-import { guidelineShortLabel } from "@/utils/guidelineLabels";
+import { cap } from "@/utils/text";
 import { buildGuidelineMatchExplanation, interpretationSentence } from "@/engines/guidelines/explain";
 import { diffChangedRecommendations, snapshotStatuses } from "@/engines/guidelines/changeTracking";
-import { findRecommendationById, KNOWLEDGE_BASE_DOCUMENTS } from "@/engines/guidelines/knowledge";
+import { findRecommendationById } from "@/engines/guidelines/knowledge";
 import { matchPatientToGuidelines, SUPPORTED_DIAGNOSIS_CATEGORIES } from "@/engines/guidelines/match";
 import { activeProblemCategories } from "@/domain/diagnosis";
 import { Card, CollapsibleGroup, Eyebrow, GuidelineRecommendationText, WhyButton } from "@/components/ui";
@@ -123,17 +122,6 @@ function useGuidelineMatches(patient: Patient): { matches: GuidelineMatch[]; cha
   return { matches, changedRecommendationIds: tracked.changed };
 }
 
-function GuidelineBadge({ society, year }: { society: string; year: number }) {
-  return (
-    <span
-      className="pv-mono"
-      style={{ fontSize: 10.5, fontWeight: 700, color: COLORS.tealDeep, background: COLORS.tealTint, padding: "3px 9px", borderRadius: 20, whiteSpace: "nowrap" }}
-    >
-      {guidelineShortLabel(society, year)}
-    </span>
-  );
-}
-
 function StatusBadge({ status }: { status: GuidelineMatchStatus }) {
   const badge = STATUS_BADGE[status];
   return (
@@ -159,13 +147,12 @@ function UpdatedBadge() {
  */
 function MatchCard({ match, isUpdated, onWhy }: { match: GuidelineMatch; isUpdated: boolean; onWhy: () => void }) {
   const recommendation = findRecommendationById(match.recommendationId);
-  const document = KNOWLEDGE_BASE_DOCUMENTS.find((d) => d.guidelineId === match.guidelineCitation.guidelineId);
-  if (!recommendation || !document) return null;
+  if (!recommendation) return null;
 
   return (
     <Card accent={STATUS_BADGE[match.status].color}>
-      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-        <GuidelineBadge society={document.source.society} year={document.source.year} />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+        <span style={{ fontSize: 12, fontWeight: 700, color: COLORS.navy }}>{cap(recommendation.topic) ?? recommendation.topic}</span>
         <StatusBadge status={match.status} />
         {isUpdated && <UpdatedBadge />}
       </div>
@@ -197,13 +184,13 @@ function NoCompatibleGuideline({ patient }: { patient: Patient }) {
       <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
         <Info size={20} color={COLORS.slateLight} style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <div style={{ fontWeight: 700, fontSize: 15, color: COLORS.ink }}>No hay una guía compatible disponible para este problema clínico</div>
+          <div style={{ fontWeight: 700, fontSize: 15, color: COLORS.ink }}>Todavía no hay recomendaciones disponibles para este problema clínico</div>
           <p style={{ fontSize: 13.5, color: COLORS.slate, marginTop: 8, lineHeight: 1.55, maxWidth: 620 }}>
-            Actualmente PulmoVista dispone de una base de conocimiento estructurada para {supportedLabel}. No se han aplicado
-            recomendaciones de esa guía porque el diagnóstico registrado ({problemsLabel}) no corresponde a esa categoría.
+            Actualmente PulmoVista dispone de recomendaciones estructuradas para {supportedLabel}. No se han aplicado
+            esas recomendaciones porque el diagnóstico registrado ({problemsLabel}) no corresponde a esa categoría.
           </p>
           <p style={{ fontSize: 12, color: COLORS.slateLight, marginTop: 10, lineHeight: 1.5, maxWidth: 620 }}>
-            Esto no es un error ni una omisión: PulmoVista no aplica una guía que no corresponde al problema clínico del
+            Esto no es un error ni una omisión: PulmoVista no aplica recomendaciones que no corresponden al problema clínico del
             paciente. A medida que se incorporen bases de conocimiento para otros problemas, esta pestaña mostrará sus
             recomendaciones automáticamente.
           </p>
@@ -220,18 +207,12 @@ export function GuidelinesReviewTab({ patient, onWhy }: { patient: Patient; onWh
   return (
     <div className="pv-fade-in" style={{ display: "flex", flexDirection: "column", gap: 22 }}>
       <div>
-        <Eyebrow>Revisión según guías</Eyebrow>
+        <Eyebrow>Recomendaciones</Eyebrow>
         <p style={{ fontSize: 13, color: COLORS.slate, margin: "6px 0 0", maxWidth: 700, lineHeight: 1.5 }}>
-          Evaluación automática de las recomendaciones de ERS 2025 y SEPAR 2018 — macrólidos, antibióticos
-          inhalados, erradicación de Pseudomonas, corticoides inhalados y fisioterapia/aclaramiento de vía aérea —
-          contra los datos estructurados de este paciente. ERS y SEPAR se muestran siempre por separado.
+          Evaluación automática de las recomendaciones clínicas — macrólidos, antibióticos inhalados, erradicación de
+          Pseudomonas, corticoides inhalados y fisioterapia/aclaramiento de vía aérea — contra los datos estructurados de
+          este paciente.
         </p>
-        <Link
-          href="/guias"
-          style={{ display: "inline-flex", alignItems: "center", gap: 3, marginTop: 8, fontSize: 12, fontWeight: 600, color: COLORS.tealDeep, textDecoration: "none" }}
-        >
-          Ver base de conocimiento <ChevronRight size={13} />
-        </Link>
       </div>
 
       {!matches.length && <NoCompatibleGuideline patient={patient} />}

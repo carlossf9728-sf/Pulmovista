@@ -196,14 +196,13 @@ describe("buildGuidelineInterpretations — vínculo señal objetiva -> Guidelin
     expect(interpretation.explanation.source.kind).toBe("guideline");
     expect(interpretation.explanation.sections.map((s) => s.label)).toEqual([
       "Dato del paciente",
-      "Criterio de la guía",
+      "Criterio clínico",
       "Evaluación",
       "Recomendación",
-      "Guía",
-      "Sección",
-      "Página",
-      "Fragmento fuente",
     ]);
+    // Sin referencias directas a la guía: ni nombre/año, ni sección/página, ni fragmento fuente (la recomendación sí se mantiene).
+    const shownText = interpretation.explanation.sections.filter((s) => s.label !== "Recomendación").map((s) => `${s.label} ${s.text}`).join(" ");
+    expect(shownText).not.toMatch(/ERS|SEPAR|guía/i);
     // El término técnico "GuidelineMatch" nunca aparece en ningún texto mostrable.
     const allText = JSON.stringify(interpretation.explanation);
     expect(allText).not.toContain("GuidelineMatch");
@@ -234,7 +233,7 @@ describe("computeSentinelFindings / patientStatus — pacientes sintéticos exis
     // fev1-trend-decline sigue sin soporte de guía: no se inventa una interpretación.
     const fev1Finding = findings.find((f) => f.signalId === "fev1-trend-decline");
     expect(fev1Finding?.guidelineInterpretations).toEqual([]);
-    expect(fev1Finding?.noSupportMessage).toBe("Sin interpretación basada en guía disponible");
+    expect(fev1Finding?.noSupportMessage).toBe("Sin recomendación clínica aplicable");
   });
 
   it("p2 (EPOC) y p3 (fibrosis pulmonar): 'revisión' — hay hallazgos objetivos, pero ninguno con soporte de guía (la base de conocimiento solo cubre bronquiectasias)", () => {
@@ -268,7 +267,7 @@ describe("computeSentinelFindings / patientStatus — pacientes sintéticos exis
     expect(exacFinding?.explanation.source).toMatchObject({ kind: "legacy_heuristic" });
     const explanationText = exacFinding?.explanation.sections.map((s) => s.text).join(" ") ?? "";
     expect(explanationText).toContain("regla longitudinal interna");
-    expect(explanationText).toMatch(/no.*recomendación de guía/i);
+    expect(explanationText).toMatch(/no de una recomendación clínica/i);
     expect(explanationText).toMatch(/no equivale a una conclusión clínica definitiva/i);
 
     // fev1-trend-decline no tiene soporte de guía, pero SÍ tiene su propia interpretación corta de Argos.
